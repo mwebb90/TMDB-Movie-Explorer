@@ -243,3 +243,23 @@
   background: #b52c3b;
   box-shadow: 0 0 12px rgba(233, 183, 104, 0.5);
 }
+#discover-pagination button {
+  background: #8b1826;
+  color: #fff1df;
+  border: 2px solid #e9b768;
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+#discover-pagination button:hover:not(:disabled) {
+  background: #c83e43;
+  transform: translateY(-2px);
+}
+#discover-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
