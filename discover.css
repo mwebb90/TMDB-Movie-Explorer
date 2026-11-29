@@ -73,6 +73,8 @@
   border: 4px double #e9b768;
   padding: 12px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 .discover-movie-card img {
   display: block;
@@ -89,11 +91,13 @@
   color: #ffd04b;
   font-weight: 700;
   margin-bottom: 12px;
+  margin-top: auto;
 }
 .discover-card-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 12px;
 }
 .discover-card-actions .details-button {
   flex: 1;
