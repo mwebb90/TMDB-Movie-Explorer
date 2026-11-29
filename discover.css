@@ -299,3 +299,40 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+.additional-info {
+  margin-top: 35px;
+  padding: 20px 25px;
+  background: #501c2b;
+  border: 2px solid #e9b768;
+  text-align: center;
+}
+
+.additional-info h3 {
+  color: #e9b768;
+  font-size: 24px;
+  margin: 0 0 20px;
+}
+
+.additional-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.additional-info h4 {
+  color: #ffd38a;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.additional-info p {
+  color: #f6e7d7;
+  font-size: 15px;
+  margin: 0;
+}
+
+@media (max-width: 750px) {
+  .additional-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
