@@ -11,28 +11,6 @@
   text-align: center;
   position: relative;
 }
-.discover-marquee {
-  background: #501c2b;
-  border: 12px dotted #ffb45c;
-  outline: 5px solid #b82b26;
-  border-radius: 5px;
-  padding: 24px 15px;
-  box-shadow: 0 0 25px #b82b26;
-  margin-bottom: 30px;
-}
-.discover-marquee h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(42px, 7vw, 76px);
-  font-weight: 800;
-  color: #ffd38a;
-  margin: 0;
-  text-shadow: 0 0 15px #e9b768;
-}
-.discover-marquee p {
-  font-weight: 700;
-  font-size: 16px;
-  margin: 10px 0 0;
-}
 .movie-search {
   display: flex;
   gap: 20px;
