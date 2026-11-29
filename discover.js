@@ -229,8 +229,42 @@ async function showDetails(id) {
 
     const movie = await getMovies(`movie/${id}`);
 
+    let director = "Unavailable";
+    let certification = "Not Rated";
+
+    try {
+      const credits = await getMovies(`movie/${id}/credits`);
+      const directorInfo = (credits.crew || []).find(
+        person => person.job === "Director"
+      );
+
+      if (directorInfo) {
+        director = directorInfo.name;
+      }
+    } catch (error) {
+      console.error("Could not load director:", error);
+    }
+
+    try {
+      const releases = await getMovies(`movie/${id}/release_dates`);
+      const usRelease = (releases.results || []).find(
+        country => country.iso_3166_1 === "US"
+      );
+
+      const ratedRelease = (usRelease?.release_dates || []).find(
+        release => release.certification
+      );
+
+      if (ratedRelease) {
+        certification = ratedRelease.certification;
+      }
+    } catch (error) {
+      console.error("Could no load certification:", error);
+    }
+
     detailsSection.hidden = false;
     detailsContent.replaceChildren();
+    detailsSection.querySelector(".additional-info")?.remove();
 
     const poster = document.createElement("img");
     poster.src = movie.poster_path
@@ -292,6 +326,58 @@ async function showDetails(id) {
     buttons.append(watchButton, backButton);
     info.append(title, rating, movieInfo, genres, overview, buttons);
     detailsContent.append(poster, info);
+
+    const additionalInfo = document.createElement("div");
+    additionalInfo.className = "additional-info";
+
+    const additionalTitle = document.createElement("h3");
+    additionalTitle.textContent = "Additional Information";
+
+    const infoGrid = document.createElement("div");
+    infoGrid.className = "additional-info-grid";
+
+    const releaseDate = movie.release_date
+      ? new Date(`${movie.release_date}T12:00:00`).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        })
+      : "Unavailable";
+
+    const languageNames = new Intl.DisplayNames(["en"], {
+      type: "language"
+    });
+
+    let language = movie.original_language || "Unavailable";
+
+    try {
+      if (movie.original_language) {
+        language = languageNames.of(movie.original_language);
+      }
+    } catch (error) {
+      console.error("Could not format language:", error);
+    }
+
+    [
+      ["Director", director],
+      ["Release Date", releaseDate],
+      ["Rating", certification],
+      ["Language", language]
+    ].forEach(([label, value]) => {
+      const item = document.createElement("div");
+
+      const heading = document.createElement("h4");
+      heading.textContent = label;
+
+      const text = document.createElement("p");
+      text.textContent = value;
+
+      item.append(heading, text);
+      infoGrid.appendChild(item);
+    });
+
+    additionalInfo.append(additionalTitle, infoGrid);
+    detailsSection.appendChild(additionalInfo);
 
     detailsSection.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
