@@ -51,7 +51,6 @@ function toggleWatchlist(movie) {
     list.push(movie);
   }
   localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list));
-  renderMovies(currentMovies);
 }
 function createMovieCard(movie) {
   const card = document.createElement("article");
@@ -77,7 +76,12 @@ function createMovieCard(movie) {
   heartButton.textContent = isSaved(movie.id) ? "♥" : "♡";
   heartButton.classList.toggle("saved", isSaved(movie.id));
   heartButton.setAttribute("aria-label", "Toggle watchlist");
-  heartButton.addEventListener("click", () => toggleWatchlist(movie));
+  heartButton.addEventListener("click", () => {
+    toggleWatchlist(movie);
+    const saved = isSaved(movie.id);
+    heartButton.textContent = saved ? "♥" : "♡";
+    heartButton.classList.toggle("saved", saved);
+  });
   actions.append(detailsButton, heartButton);
   card.append(poster, title, rating, actions);
   return card;
