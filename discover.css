@@ -11,6 +11,9 @@
   text-align: center;
   position: relative;
 }
+.box-office-header .marquee {
+  margin-bottom: 35px;
+}
 .movie-search {
   display: flex;
   gap: 20px;
