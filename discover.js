@@ -323,6 +323,19 @@ async function showDetails(id) {
     };
 
     const backButton = document.getElementById("back-to-results");
+    backButton.id = "back-to-results";
+    backButton.textContent = "Back to Results";
+
+    backButton.textContent = "Back to Results";
+
+    backButton.onclick = () => {
+      detailsSection.hidden = true;
+      document.querySelector(".additional-info")?.remove();
+      resultsSection.hidden = false;
+      searchSection.hidden = false;
+      window.history.replaceState({}, "", "discover.html");
+      loadMovies(1);
+    };
 
     buttons.append(watchButton, backButton);
     info.append(title, rating, movieInfo, genres, overview, buttons);
@@ -387,13 +400,6 @@ async function showDetails(id) {
   }
 }
 
-document.getElementById("back-to-results").onclick = () => {
-  detailsSection.hidden = true;
-  resultsSection.hidden = false;
-  searchSection.hidden = false;
-  window.history.replaceState({},"", "discover.html");
-  loadMovies(1);
-};
 searchForm.addEventListener("submit", event => {
   event.preventDefault();
   loadMovies(1);
