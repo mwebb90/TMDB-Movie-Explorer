@@ -264,7 +264,7 @@ async function showDetails(id) {
 
     detailsSection.hidden = false;
     detailsContent.replaceChildren();
-    detailsSection.querySelector(".additional-info")?.remove();
+    document.querySelector(".additional-info")?.remove();
 
     const poster = document.createElement("img");
     poster.src = movie.poster_path
@@ -377,7 +377,7 @@ async function showDetails(id) {
     });
 
     additionalInfo.append(additionalTitle, infoGrid);
-    detailsSection.appendChild(additionalInfo);
+    detailsSection.insertAdjacentElement("afterend", additionalInfo);
 
     detailsSection.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
