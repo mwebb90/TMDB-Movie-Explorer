@@ -80,8 +80,18 @@ function createMovieTicket(movie) {
     `Remove ${movie.title || "movie"} from watchlist`
   );
   removeButton.addEventListener("click", () => {
-    removeFromWatchlist(movie.id);
+    const updated = getWatchList().filter(
+      item => item.id !== movie.id
+    );
+
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(updated));
+    ticket.remove();
+
+    if (updated.length === 0) {
+      emptyMessage.hidden = false;
+    }
   });
+  
   info.append(title, meta, rating, genres, detailsLink);
   ticket.append(poster, info, removeButton);
   return ticket;
