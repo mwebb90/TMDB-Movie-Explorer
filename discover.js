@@ -163,17 +163,7 @@ async function loadMovies(page = 1) {
         );
       }
     }
-      if (genreFilter.value) params.with_genres = genreFilter.value;
-    }
-    const data = await getMovies(endpoint, params);
-    let movies = data.results || [];
-    if (yearFilter.value) {
-      movies = movies.filter(movie =>
-        (movie.release_date || "").startsWith(yearFilter.value)
-      );
-    }
-  }  
-  if (version !== searchVersion) return;
+    if (version !== searchVersion) return;
 
     const start = (page - 1) * MOVIES_PER_PAGE;
     const pageMovies = filteredMovies.slice(
