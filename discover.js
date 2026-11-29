@@ -15,6 +15,10 @@ const resultsSection = document.querySelector(".discover-results");
 const searchSection = document.getElementById("discover-search-section");
 let currentPage = 1;
 let currentMovies = [];
+let filteredMovies = [];
+let searchVersion = 0;
+const MOVIES_PER_PAGE = 20;
+const MAX_SEARCH_PAGES = 10;
 async function getMovies(endpoint, params = {}) {
   const url = new URL(API_URL);
   url.searchParams.set("endpoint", endpoint);
@@ -91,17 +95,74 @@ function renderMovies(movies) {
   });
 }
 async function loadMovies(page = 1) {
+  const version = ++searchVersion;
   currentPage = page;
+  
   statusText.textContent = "Loading movies...";
   detailsSection.hidden = true;
   resultsSection.hidden = false;
+  searchSection.hidden = false;
+  
   const query = searchInput.value.trim();
+  const selectedGenre = genreFilter.value;
+  const selectedYear = yearFilter.value;
+  const selectedSort = sortFilter.value;
+  
   try {
-    const endpoint = query ? "search/movie" : "discover/movie";
-    const params = { page };
-    if (query) {
-      params.query = query;
-    } else {
+    if (page === 1) {
+      const endpoint = query ? "search/movie" : "discover/movie";
+      const allMovies = [];
+      
+      const firstParams = { page: 1 };
+    
+      if (query) {
+        firstParams.query = query;
+      } else if (selectedGenre) {
+        firstParams.with_genres = selectedGenre;
+      }
+
+      const firstData = await getMovies(endpoint, firstParams);
+      allMovies.push(...(firstData.results || []));
+
+      const totalPages = Math.min(
+        firstData.total_pages || 1,
+        MAX_SEARCH_PAGES
+      );
+
+      for (let i = 2; i <= totalPages; i++) {
+        const params = { ...firstParams, page: i };
+        const data = await getMovies(endpoint, params);
+        allMovies.push(...(data.results || []));
+      }
+
+      filteredMovies = allMovies.filter(movie => {
+        const matchesYear =
+          !selectedYear ||
+          (movie.release_date || "").startsWith(selectedYear);
+
+        const matchesGenre =
+          !selectedGenre ||
+          (movie.genre_ids || []).includes(Number(selectedGenre));
+
+        return matchesYear && matchesGenre;
+      });
+
+      if (selectedSort === "vote_average.desc") {
+        filteredMovies.sort(
+          (a, b) => b.vote_average - a.vote_average
+        );
+      } else if (selectedSort === "release_date.desc") {
+        filteredMovies.sort((a, b) =>
+          (b.release_date || "").localeCompare(
+            a.release_date || ""
+          )
+        );
+      } else if (selectedSort === "title.asc") {
+        filteredMovies.sort((a, b) =>
+          (a.title || "").localeCompare(b.title || "")
+        );
+      }
+    }
       if (genreFilter.value) params.with_genres = genreFilter.value;
     }
     const data = await getMovies(endpoint, params);
@@ -111,33 +172,38 @@ async function loadMovies(page = 1) {
         (movie.release_date || "").startsWith(yearFilter.value)
       );
     }
-    if (sortFilter.value === "vote_average.desc") {
-      movies.sort((a, b) => b.vote_average - a.vote_average);
-    } else if (sortFilter.value === "release_date.desc") {
-      movies.sort((a, b) =>
-        (b.release_date || "").localeCompare(a.release_date || "")
-      );
-    } else if (sortFilter.value === "title.asc") {
-      movies.sort((a, b) => a.title.localeCompare(b.title));
-    }
-    renderMovies(movies);
+  }  
+  if (version !== searchVersion) return;
+
+    const start = (page - 1) * MOVIES_PER_PAGE;
+    const pageMovies = filteredMovies.slice(
+      start,
+      start + MOVIES_PER_PAGE
+    );
+
+    renderMovies(pageMovies);
     pagination.replaceChildren();
+
     if (page > 1) {
       const previous = document.createElement("button");
       previous.textContent = "Previous";
       previous.onclick = () => loadMovies(page - 1);
       pagination.appendChild(previous);
     }
-    if (page < Math.min(data.total_pages || 1, 500)) {
+
+    if (page * MOVIES_PER_PAGE < filteredMovies.length) {
       const next = document.createElement("button");
       next.textContent = "Next";
       next.onclick = () => loadMovies(page + 1);
       pagination.appendChild(next);
     }
   } catch (error) {
+    if (version !== searchVersion) return;
     statusText.textContent = error.message;
+    pagination.replaceChildren();
   }
 }
+
 async function loadGenres() {
   try {
     const data = await getMovies("genre/movie/list");
