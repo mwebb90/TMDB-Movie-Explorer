@@ -12,28 +12,8 @@
   margin: 0 auto 45px;
   text-align: center;
 }
-.watchlist-marquee {
-  background: #501c2b;
-  border: 10px dotted #ffe0a0;
-  outline: 5px solid #a82729;
-  padding: 25px 15px;
-  box-shadow:
-    0 0 12px #ff9b4a,
-    0 0 30px rgba(255, 132, 42, 0.45),
-    inset 0 0 18px rgba(255, 183, 104, 0.2);
-}
-.watchlist-marquee h1 {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(46px, 7vw, 80px);
-  font-weight: 800;
-  color: #ffd38a;
-  text-shadow: 0 0 15px #e9b768;
-  margin: 0;
-}
-.watchlist-marquee p {
-  font-size: 19px;
-  font-weight: 700;
-  margin: 10px 0 0;
+.watchlist-header .marquee {
+  margin-bottom: 35px;
 }
 /* SAVED MOVIE TICKETS */
 .watchlist-content {
@@ -206,8 +186,5 @@
   }
   .watchlist-ticket-rating {
     font-size: 18px;
-  }
-  .watchlist-marquee p {
-    font-size: 14px;
   }
 }
