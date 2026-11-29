@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Matchmaker | TMDB Movie Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="matchmaker.css">
+  <script src="matchmaker.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">🎬 TMDB MOVIE EXPLORER</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="now-showing.html">Now Showing</a>
+      <a href="matchmaker.html" class="active">Movie Quiz</a>
+      <a href="discover.html">Discover</a>
+      <a href="watchlist.html">Watchlist</a>
+    </nav>
+  </header>
+
+  <main class="matchmaker-page">
+
+    <section id="quiz-welcome" class="quiz-welcome">
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>READY TO FIND YOUR PERFECT MATCH?</h1>
+          <button id="start-quiz">LET'S GO</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="quiz-selection" hidden>
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>FIND YOUR PERFECT MATCH</h1>
+          <p>Your next movie night starts here.</p>
+        </div>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-progress">
+          <span id="question-number">Question 1 of 4</span>
+          <span id="progress-percent">0% complete</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="question-text"></h2>
+
+        <div id="answer-options" class="answer-options"></div>
+
+        <div class="quiz-navigation">
+          <button id="back-button" type="button">Back</button>
+          <button id="next-button" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="match-results" class="match-results" hidden>
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>YOUR MOVIE MATCHES</h1>
+          <p>Here are some movies picked just for you!</p>
+        </div>
+      </div>
+
+      <p id="match-status" role="status"></p>
+      <div id="match-movie-grid" class="match-movie-grid"></div>
+
+      <button id="restart-quiz" type="button">
+        Take Quiz Again
+      </button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="brand">🎬 TMDB MOVIE EXPLORER</div>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="now-showing.html">Now Showing</a>
+      <a href="matchmaker.html">Movie Quiz</a>
+      <a href="discover.html">Discover</a>
+      <a href="watchlist.html">Watchlist</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
