@@ -322,10 +322,8 @@ async function showDetails(id) {
         : "♡ Add to Watchlist";
     };
 
-    const backButton = document.getElementById("back-to-results");
+    const backButton = document.createElement("button");
     backButton.id = "back-to-results";
-    backButton.textContent = "Back to Results";
-
     backButton.textContent = "Back to Results";
 
     backButton.onclick = () => {
@@ -395,7 +393,10 @@ async function showDetails(id) {
 
     detailsSection.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
+    detailsSection.hidden = true;
+    document.querySelector(".additional_info")?.remove();
     resultsSection.hidden = false;
+    searchSection.hidden = false;
     statusText.textContent = error.message;
   }
 }
