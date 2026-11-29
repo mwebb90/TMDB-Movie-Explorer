@@ -220,72 +220,86 @@ function loadYears() {
     yearFilter.appendChild(option);
   }
 }
+
 async function showDetails(id) {
   try {
     statusText.textContent = "Loading details...";
     resultsSection.hidden = true;
     searchSection.hidden = true;
+
     const movie = await getMovies(`movie/${id}`);
+
     detailsSection.hidden = false;
     detailsContent.replaceChildren();
+
     const poster = document.createElement("img");
     poster.src = movie.poster_path
       ? IMAGE_URL + movie.poster_path
       : "";
     poster.alt = movie.title || "Movie poster";
-    poster.style.maxWidth = "300px";
+
+    const info = document.createElement("div");
+    info.className = "details-info";
+
     const title = document.createElement("h2");
     title.textContent = movie.title;
+
     const rating = document.createElement("p");
+    rating.className = "details-rating";
     rating.textContent = `⭐ ${(movie.vote_average || 0).toFixed(1)}/10`;
+
+    const releaseYear = movie.release_date
+      ? movie.release_date.substring(0, 4)
+      : "Unknown Year";
+
+    const runtime = movie.runtime
+      ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
+      : "Runtime unavailable";
+
     const movieInfo = document.createElement("p");
-const releaseYear = movie.release_date
-  ? movie.release_date.substring(0, 4)
-  : "Unknown Year";
-const runtime = movie.runtime
-  ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`
-  : "Runtime unavailable";
-movieInfo.textContent = `${releaseYear}  •  ${runtime}`;
-const genreInfo = document.createElement("p");
-genreInfo.className = "movie-genres";
-genreInfo.textContent = (movie.genres || [])
-  .map(genre => genre.name)
-  .join("  •  ") || "Genres unavailable";
+    movieInfo.textContent = `${releaseYear}  •  ${runtime}`;
+
+    const genres = document.createElement("div");
+    genres.className = "details-genres";
+
+    (movie.genres || []).forEach(genre => {
+      const pill = document.createElement("span");
+      pill.textContent = genre.name;
+      genres.appendChild(pill);
+    });
+
     const overview = document.createElement("p");
     overview.textContent = movie.overview || "No description available.";
+
+    const buttons = document.createElement("div");
+    buttons.className = "details-buttons";
+
     const watchButton = document.createElement("button");
+    watchButton.className = "details-watch-button";
     watchButton.textContent = isSaved(movie.id)
       ? "♥ Remove from Watchlist"
       : "♡ Add to Watchlist";
+
     watchButton.onclick = () => {
       toggleWatchlist(movie);
       watchButton.textContent = isSaved(movie.id)
         ? "♥ Remove from Watchlist"
         : "♡ Add to Watchlist";
     };
-    detailsContent.append(
-      poster,
-      title,
-      rating,
-      movieInfo,
-      genreInfo,
-      overview
-    );
-    const oldWatchButton = detailsSection.querySelector(".details-watch-button");
-if (oldWatchButton) {
-  oldWatchButton.remove();
-}
-watchButton.classList.add("details-watch-button");
-detailsSection.insertBefore(
-  watchButton,
-  document.getElementById("back-to-results")
-);
+
+    const backButton = document.getElementById("back-to-results");
+
+    buttons.append(watchButton, backButton);
+    info.append(title, rating, movieInfo, genres, overview, buttons);
+    detailsContent.append(poster, info);
+
     detailsSection.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
     resultsSection.hidden = false;
     statusText.textContent = error.message;
   }
 }
+
 document.getElementById("back-to-results").onclick = () => {
   detailsSection.hidden = true;
   resultsSection.hidden = false;
