@@ -26,7 +26,7 @@ const questions = [
     ]
   },
   {
-    text: "What kind of sotry sounds best?",
+    text: "What kind of story sounds best?",
     options: [
       { label: "An Adventure", genre: 12 },
       { label: "A Mystery", genre: 9648 },
@@ -37,19 +37,19 @@ const questions = [
   {
     text: "When should your movie be from?",
     options: [
-      { label: "2020 or Newer", genre: 2020 },
-      { label: "2010s", genre: 2010 },
-      { label: "Before 2010", genre: 2000 },
-      { label: "Any Year", genre: 0 }
+      { label: "2020 or Newer", year: 2020 },
+      { label: "2010s", year: 2010 },
+      { label: "Before 2010", year: 2000 },
+      { label: "Any Year", year: 0 }
     ]
   },
   {
     text: "How highly rated should it be?",
     options: [
-      { label: "8/10 or Higher", genre: 8 },
-      { label: "7/10 or Higher", genre: 7 },
-      { label: "6/10 or Higher", genre: 6 },
-      { label: "Surprise Me!", genre: 0 }
+      { label: "8/10 or Higher", rating: 8 },
+      { label: "7/10 or Higher", rating: 7 },
+      { label: "6/10 or Higher", rating: 6 },
+      { label: "Surprise Me!", rating: 0 }
     ]
   }
 ];
@@ -57,7 +57,7 @@ const questions = [
 let currentQuestion = 0;
 let answers = [];
 
-document.getElementByID("start-quiz").onclick = 90 => {
+document.getElementByID("start-quiz").onclick = () => {
   welcome.hidden = true;
   quiz.hidden = false;
   showQuestion();
@@ -68,7 +68,7 @@ function showQuestion() {
 
   questionText.textContent = question.text;
   questionNumber.textContent =
-    `Question ${currentQuestion + 1} pf ${questions.length}`;
+    `Question ${currentQuestion + 1} of ${questions.length}`;
   const progress = Math.round(
     (currentQuestion / questions.length) * 100
   );
@@ -133,7 +133,7 @@ async function getMovies(params) {
 
   const response = await fetch(url);
 
-  if (!respone.ok) {
+  if (!response.ok) {
     throw new Error("unable to load movie matches.");
   }
 
@@ -159,10 +159,10 @@ async function findMatches() {
 
   if (year === 2020) {
     params["primary_release_date.gte"] = "2020-01-01";
-  } else if (year === 2020) {
+  } else if (year === 2010) {
     params["primary_release_date.gte"] = "2010-01-01";
     params["primary_release_date.lte"] = "2019-12-31";
-  } else if (year === 2020) {
+  } else if (year === 2000) {
     params["primary_release_date.lte"] = "2009-12-31";
   }
 
