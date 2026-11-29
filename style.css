@@ -485,3 +485,10 @@ nav a.active {
   width: 45px;
   height: auto;
 }
+.feature-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.feature-card:hover .feature-arrow {
+  transform: translateX(6px) scale(1.2);
+}
