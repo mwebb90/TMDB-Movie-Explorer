@@ -28,10 +28,10 @@
 .watchlist-ticket {
   position: relative;
   display: flex;
-  gap: 15px;
-  align-items: flex-start;
+  gap: 20px;
+  align-items: stretch;
   min-width: 0;
-  padding: 25px;
+  padding: 20px 75px 20px 20px;
   background: #fff0dc;
   color: #501c2b;
   border: 3px solid #f1d4b4;
@@ -44,9 +44,17 @@
     0 92%, 0 8%
   );
 }
+.watchlist-ticket::after {
+  content: "";
+  position: absolute;
+  right: 55px;
+  top: 15px;
+  bottom: 15px;
+  border-left: 2px dashed #c9a887;
+}
 .watchlist-ticket-poster {
-  width: 135px;
-  max-width: 35%;
+  width: 160px;
+  max-width: 40%;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border: 3px solid #e9b768;
@@ -55,26 +63,29 @@
 .watchlist-ticket-info {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .watchlist-ticket h3 {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(25px, 3vw, 35px);
+  font-size: 27px;
   line-height: 1.1;
-  margin: 0 25px 12px 0;
+  margin: 0 25px 10px 0;
   color: #501c2b;
 }
 .watchlist-ticket-meta {
-  font-size: 17px;
-  margin-bottom: 12px;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
 .watchlist-ticket-rating {
   color: #501c2b;
-  font-size: 22px;
-  margin-bottom: 15px;
+  font-size: 18px;
+  margin-bottom: 12px;
 }
 .watchlist-ticket-rating .star {
   color: #f4b92e;
-  font-size: 28px;
+  font-size: 23px;
 }
 .watchlist-ticket-genres {
   display: flex;
@@ -91,17 +102,19 @@
 }
 .watchlist-remove {
   position: absolute;
-  right: 18px;
-  top: 15px;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
   background: transparent;
   color: #e3433d;
   border: none;
   font-size: 32px;
   cursor: pointer;
+  z-index: 1;
 }
 .watchlist-remove:hover {
   color: #a81925;
-  transform: scale(1.1);
+  transform: translateY(-50%) scale(1.1);
 }
 .watchlist-view-details {
   display: inline-block;
@@ -114,6 +127,7 @@
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  margin-top: auto;
 }
 /* EMPTY WATCHLIST / THEATER SEATS */
 .watchlist-empty {
