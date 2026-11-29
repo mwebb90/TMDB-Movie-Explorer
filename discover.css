@@ -101,11 +101,19 @@
 }
 .discover-card-actions .details-button {
   flex: 1;
-  padding: 10px 6px;
+  height: 42px;
+  padding: 0 10px;
 }
 .discover-card-actions .heart-button {
-  padding: 8px 12px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0;
+  border-radius: 50%;
   font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .discover-card-actions .heart-button.saved {
   background: #8b1826;
