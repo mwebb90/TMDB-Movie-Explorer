@@ -241,3 +241,8 @@ body {
   color: #e7b86b;
   text-decoration: underline;
 }
+body > .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
