@@ -228,39 +228,31 @@ async function showDetails(id) {
     resultsSection.hidden = true;
     searchSection.hidden = true;
 
-    const movie = await getMovies(`movie/${id}`);
+    const movie = await getMovies(`movie/${id}`, {
+      append_to_response: "credits,release_dates"
+    });
 
     let director = "Unavailable";
     let certification = "Not Rated";
 
-    try {
-      const credits = await getMovies(`movie/${id}/credits`);
-      const directorInfo = (credits.crew || []).find(
-        person => person.job === "Director"
-      );
+    const directorInfo = (movie.credits?.crew || []).find(
+      person => person.job === "Director"
+    );
 
-      if (directorInfo) {
-        director = directorInfo.name;
-      }
-    } catch (error) {
-      console.error("Could not load director:", error);
+    if (directorInfo) {
+      director = directorInfo.name;
     }
 
-    try {
-      const releases = await getMovies(`movie/${id}/release_dates`);
-      const usRelease = (releases.results || []).find(
-        country => country.iso_3166_1 === "US"
-      );
+    const usRelease = (movie.release_dates?.results || []).find(
+      country => country.iso_3166_1 === "US"
+    );
 
-      const ratedRelease = (usRelease?.release_dates || []).find(
-        release => release.certification
-      );
+    const ratedRelease = (usRelease?.release_dates || []).find(
+      release => release.certification
+    );
 
-      if (ratedRelease) {
-        certification = ratedRelease.certification;
-      }
-    } catch (error) {
-      console.error("Could no load certification:", error);
+    if (ratedRelease) {
+      certification = ratedRelease.certification;
     }
 
     detailsSection.hidden = false;
