@@ -1,9 +1,9 @@
 :root {
-  --background: #171419;
-  --burgundy: #4b1d2a;
-  --gold: #e7b86b;
-  --cream: #f7e9d0;
-  --red: #c83b43;
+  --background: #18151b;
+  --burgundy: #501c2b;
+  --gold: #e9b768;
+  --cream: #f6e7d7;
+  --red: #8b1826;
 }
 * {
   box-sizing: border-box;
@@ -12,7 +12,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--cream);
-  font-family: Arial, sans-serif;
+  font-family: 'Montserrat', sans-serif;
 }
 .theater {
   position: relative;
@@ -54,40 +54,33 @@ body {
 }
 /* Glowing marquee */
 .marquee {
-  max-width: 920px;
+  width: min(100%, 920px);
   margin: 0 auto 30px;
-  padding: 15px;
-  background: #ad3a22;
-  border: 3px solid var(--gold);
-  box-shadow: 0 0 22px #f46a27;
-  position: relative;
-}
-.marquee::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 8px dotted #ffe5a2;
-  filter: drop-shadow(0 0 5px #ffb347);
-  pointer-events: none;
 }
 .marquee-inner {
   background: var(--burgundy);
-  padding: 24px 15px;
+  padding: 20px 25px;
   text-align: center;
+  min-height: 165px;
 }
 .marquee h1 {
-  margin: 0;
-  font-family: Impact, "Arial Narrow", sans-serif;
-  font-stretch: condensed;
-  font-size: clamp(42px, 6vw, 78px);
-  letter-spacing: 3px;
-  color: #ffd38b;
-  text-shadow: 0 0 12px #e9993e;
+  margin: 4px 0;
+  font-family: Impact, "Barlow Condensed", sans-serif;
+  font-size: clamp(42px, 6.5vw, 80px);
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--gold);
+  line-height: 1.1;
+  text-shadow:
+    0 0 8px #ffbb62,
+    0 0 12px #e9993e;
 }
 .marquee p {
-  font-size: clamp(14px, 2vw, 22px);
-  font-weight: bold;
-  letter-spacing: 1px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--cream);
+  margin: 12px 0;
 }
 /* Movie grid */
 .movies-section {
