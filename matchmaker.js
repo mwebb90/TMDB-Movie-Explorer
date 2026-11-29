@@ -57,7 +57,7 @@ const questions = [
 let currentQuestion = 0;
 let answers = [];
 
-document.getElementByID("start-quiz").onclick = () => {
+document.getElementById("start-quiz").onclick = () => {
   welcome.hidden = true;
   quiz.hidden = false;
   showQuestion();
