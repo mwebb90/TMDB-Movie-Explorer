@@ -104,6 +104,7 @@ async function loadMovies(page = 1) {
   
   statusText.textContent = "Loading movies...";
   detailsSection.hidden = true;
+  document.querySelector(".additional-info")?.remove();
   resultsSection.hidden = false;
   searchSection.hidden = false;
   
