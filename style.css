@@ -476,3 +476,12 @@ nav a.active {
     font-size: 13px;
   }
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 45px;
+  height: auto;
+}
