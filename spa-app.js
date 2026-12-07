@@ -1,8 +1,7 @@
 "use strict";
-
+let detailsSource = "discover";
 const now_showingModule = (() => {
 "use strict";
-let detailSource = "discover";
 const CLOUD_API = "https://tmdb-movie-api-220914907216.us-east1.run.app";
 const POSTER_BASE = "https://image.tmdb.org/t/p/w500";
 const movieGrid = document.getElementById("movie-grid");
@@ -894,7 +893,9 @@ function spaNavigate() {
   if (page === "watchlist") watchlistModule.refresh();
   if (page === "discover") {
     const movie = new URLSearchParams(location.hash.split("?")[1] || "").get("movie");
-    if (movie && /^\d+$/.test(movie)) discoverModule.showDetails(Number(movie));
+    
+    if (movie && /^\d+$/.test(movie)) 
+      discoverModule.showDetails(Number(movie));
   }
   window.scrollTo(0,0);
 }
