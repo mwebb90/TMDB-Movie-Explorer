@@ -1,5 +1,5 @@
 "use strict";
-// jQuery handles navigation and view updates without loading a new document.
+
 const now_showingModule = (() => {
 "use strict";
 const CLOUD_API = "https://tmdb-movie-api-220914907216.us-east1.run.app";
