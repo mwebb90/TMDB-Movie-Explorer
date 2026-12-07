@@ -2,6 +2,7 @@
 
 const now_showingModule = (() => {
 "use strict";
+let detailSource = "discover";
 const CLOUD_API = "https://tmdb-movie-api-220914907216.us-east1.run.app";
 const POSTER_BASE = "https://image.tmdb.org/t/p/w500";
 const movieGrid = document.getElementById("movie-grid");
@@ -290,6 +291,7 @@ function createMovieCard(movie) {
   const detailsButton = document.createElement("button");
   detailsButton.textContent = "View Details";
   detailsButton.onclick = () => {
+    detailsSource = "matchmaker";
     window.location.href = `#discover?movie=${movie.id}`;
   };
 
@@ -405,7 +407,10 @@ function createMovieCard(movie) {
   const detailsButton = document.createElement("button");
   detailsButton.className = "details-button";
   detailsButton.textContent = "View Details";
-  detailsButton.addEventListener("click", () => showDetails(movie.id));
+  detailsButton.addEventListener("click", () => {
+    detailsSource = "discover";
+    showDetails(movie.id);
+  });
   const heartButton = document.createElement("button");
   heartButton.className = "heart-button";
   heartButton.textContent = isSaved(movie.id) ? "♥" : "♡";
@@ -659,12 +664,14 @@ async function showDetails(id) {
       resultsSection.hidden = false;
       searchSection.hidden = false;
 
-      if (window.location.hash.includes("?movies=")) {
+      if (detailsSource === "matchmaker") {
         window.location.hash = "matchmaker";
       } else {
         window.location.hash = "discover";
         loadMovies(1);
       }
+
+      detailsSource = "discover";
     };
 
     buttons.append(watchButton, backButton);
