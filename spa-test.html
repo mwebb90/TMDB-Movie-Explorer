@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMDB Movie Explorer | SPA Test</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="clapperboard.png" alt="" class="brand-icon">
+      <span>TMDB MOVIE EXPLORER</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-page="home">Home</a>
+      <a href="#now-showing" data-page="now-showing">Now Showing</a>
+      <a href="#matchmaker" data-page="matchmaker">Movie Quiz</a>
+      <a href="#discover" data-page="discover">Discover</a>
+      <a href="#watchlist" data-page="watchlist">Watchlist</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="home" class="app-view"><h1>Home</h1></section>
+    <section id="now-showing" class="app-view" hidden><h1>Now Showing</h1></section>
+    <section id="matchmaker" class="app-view" hidden><h1>Movie Matchmaker</h1></section>
+    <section id="discover" class="app-view" hidden><h1>Discover</h1></section>
+    <section id="watchlist" class="app-view" hidden><h1>Watchlist</h1></section>
+  </main>
+
+  <script>
+    function showPage(page) {
+      $(".app-view").attr("hidden", true);
+      $("#" + page).removeAttr("hidden");
+    }
+
+    $(".main-nav a").on("click", function () {
+      showPage($(this).data("page"));
+    });
+
+    showPage(location.hash.substring(1) || "home");
+    $(window).on("hashchange", function () {
+      showPage(location.hash.substring(1) || "home");
+    });
+  </script>
+</body>
+</html>
