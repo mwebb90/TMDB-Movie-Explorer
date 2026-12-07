@@ -1,49 +1,223 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TMDB Movie Explorer | SPA Test</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="brand">
-      <img src="clapperboard.png" alt="" class="brand-icon">
-      <span>TMDB MOVIE EXPLORER</span>
-    </div>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#home" data-page="home">Home</a>
-      <a href="#now-showing" data-page="now-showing">Now Showing</a>
-      <a href="#matchmaker" data-page="matchmaker">Movie Quiz</a>
-      <a href="#discover" data-page="discover">Discover</a>
-      <a href="#watchlist" data-page="watchlist">Watchlist</a>
-    </nav>
-  </header>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TMDB Movie Explorer | SPA Test</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="now-showing.css">
+<link rel="stylesheet" href="matchmaker.css">
+<link rel="stylesheet" href="discover.css">
+<link rel="stylesheet" href="watchlist.css">
+<style>.app-view[hidden]{display:none!important}</style><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="spa-app.js" defer></script></head><body><header class="site-header"><div class="brand"><img src="clapperboard.png" alt="" class="brand-icon"><span>TMDB MOVIE EXPLORER</span></div><nav class="main-nav" aria-label="Main navigation"><a href="#home" data-page="home">Home</a><a href="#now-showing" data-page="now-showing">Now Showing</a><a href="#matchmaker" data-page="matchmaker">Movie Quiz</a><a href="#discover" data-page="discover">Discover</a><a href="#watchlist" data-page="watchlist">Watchlist</a></nav></header><main id="app"><section class="app-view" id="view-home" aria-label="Home" hidden>
 
-  <main id="app">
-    <section id="home" class="app-view"><h1>Home</h1></section>
-    <section id="now-showing" class="app-view" hidden><h1>Now Showing</h1></section>
-    <section id="matchmaker" class="app-view" hidden><h1>Movie Matchmaker</h1></section>
-    <section id="discover" class="app-view" hidden><h1>Discover</h1></section>
-    <section id="watchlist" class="app-view" hidden><h1>Watchlist</h1></section>
-  </main>
+    <section class="hero">
+      <div class="curtain curtain-left"></div>
+      <div class="curtain curtain-right"></div>
+      <div class="marquee">
+        <div class="marquee-content">
+          <p class="welcome">✦ WELCOME TO THE CINEMA ✦</p>
+          <h1>TMDB MOVIE EXPLORER</h1>
+          <div class="hero-subtitle">
+            <span></span>
+            <p>Your Ticket to Movie Discovery</p>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="attractions">
+      <div class="section-heading">
+        <div class="camera-icon">🎥</div>
+        <h2>✦ Coming Attractions ✦</h2>
+        <p>
+          Step into the world of movies! Discover popular films,
+          explore different genres, search for your favorites,
+          and build your own personal watchlist.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card" id="now-showing" onclick="window.location.href='#now-showing'" style="cursor: pointer;">
+          <div class="feature-icon">🎞️</div>
+          <h3>Now Showing</h3>
+          <p>Browse popular movies and explore new titles.</p>
+          <span class="feature-arrow">➜</span>
+        </article>
+        <article class="feature-card" id="matchmaker" onclick="window.location.href='#matchmaker'" style="cursor: pointer;">
+          <div class="feature-icon">♡</div>
+          <h3>Movie Matchmaker</h3>
+          <p>Take a quiz to find your perfect match.</p>
+          <span class="feature-arrow">➜</span>
+        </article>
+        <article class="feature-card" id="genres" onclick="window.location.href='#discover'" style="cursor: pointer;">
+          <div class="feature-icon">🎭</div>
+          <h3>Explore Genres</h3>
+          <p>Discover movies based on the genres you love.</p>
+          <span class="feature-arrow">➜</span>
+        </article>
+        <article class="feature-card" id="watchlist" onclick="window.location.href='#watchlist'" style="cursor: pointer;">
+          <div class="feature-icon">🎟️</div>
+          <h3>My Watchlist</h3>
+          <p>Save movies you want to watch and keep them in one place.</p>
+          <span class="feature-arrow">➜</span>
+        </article>
+      </div>
+    </section>
+    <section class="closing-section">
+      <h2>Lights. Camera. Discover.</h2>
+      <p>Your next favorite movie is just a click away.</p>
+      <div class="disclaimer">
+        <p>TMDB Movie Explorer | IT 4403 | 2026</p>
+        <p>
+          This product uses the TMDB API but is not
+          endorsed or certified by TMDB.
+        </p>
+      </div>
+      <div class="popcorn-decoration" aria-hidden="true">
+        🍿
+      </div>
+    </section>
+  
+</section>
+<section class="app-view" id="view-now-showing" aria-label="Now-Showing" hidden>
 
-  <script>
-    function showPage(page) {
-      $(".app-view").attr("hidden", true);
-      $("#" + page).removeAttr("hidden");
-    }
+      <header class="marquee">
+        <div class="marquee-inner">
+          <h1>NOW SHOWING</h1>
+          <p>POPULAR MOVIES SHOWING NOW</p>
+        </div>
+      </header>
+      <section class="movies-section">
+        <p id="movie-status" role="status">
+          Loading movies...
+        </p>
+        <div id="movie-grid" class="movie-grid"></div>
+      </section>
+    
+</section>
+<section class="app-view" id="view-matchmaker" aria-label="Matchmaker" hidden>
 
-    $(".main-nav a").on("click", function () {
-      showPage($(this).data("page"));
-    });
 
-    showPage(location.hash.substring(1) || "home");
-    $(window).on("hashchange", function () {
-      showPage(location.hash.substring(1) || "home");
-    });
-  </script>
-</body>
-</html>
+    <section id="quiz-welcome" class="quiz-welcome">
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>READY TO FIND YOUR<br>PERFECT MATCH?</h1>
+          <button type="button" id="start-quiz">LET'S GO</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="quiz-section" hidden>
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>FIND YOUR PERFECT MATCH</h1>
+          <p>Your next movie night starts here.</p>
+        </div>
+      </div>
+
+      <div class="quiz-container">
+        <div class="quiz-progress">
+          <span id="question-number">Question 1 of 4</span>
+          <span id="progress-percent">0% complete</span>
+        </div>
+
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+
+        <h2 id="question-text"></h2>
+
+        <div id="answer-options" class="answer-options"></div>
+
+        <div class="quiz-navigation">
+          <button id="back-button" type="button">Back</button>
+          <button id="next-button" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="match-results" class="match-results" hidden>
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>YOUR MOVIE MATCHES</h1>
+          <p>Here are some movies picked just for you!</p>
+        </div>
+      </div>
+
+      <p id="match-status" role="status"></p>
+      <div id="match-movie-grid" class="match-movie-grid"></div>
+
+      <button id="restart-quiz" type="button">
+        Take Quiz Again
+      </button>
+    </section>
+  
+</section>
+<section class="app-view" id="view-discover" aria-label="Discover" hidden>
+
+    <section class="box-office-header" id="discover-search-section">
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>THE BOX OFFICE</h1>
+          <p>SEARCH. EXPLORE. FIND YOUR NEXT FAVORITE FILM.</p>
+        </div>
+      </div>
+      <form id="movie-search-form" class="movie-search">
+        <input type="search" id="movie-search"
+          placeholder="Search for a movie..."
+          aria-label="Search for a movie">
+        <button type="submit">Search</button>
+      </form>
+      <div class="discover-filters">
+        <select id="genre-filter" aria-label="Filter by genre">
+          <option value="">All Genres</option>
+        </select>
+        <select id="year-filter" aria-label="Filter by year">
+          <option value="">All Years</option>
+        </select>
+        <select id="sort-filter" aria-label="Sort movies">
+          <option value="popularity.desc">Sort By</option>
+          <option value="vote_average.desc">Highest Rated</option>
+          <option value="release_date.desc">Newest</option>
+          <option value="title.asc">Title A-Z</option>
+        </select>
+      </div>
+    </section>
+    <section class="discover-results">
+      <p id="discover-status" role="status"></p>
+      <div id="discover-movie-grid" class="discover-movie-grid"></div>
+      <div id="discover-pagination"></div>
+    </section>
+    <section id="discover-details" class="discover-details" hidden>
+      <div id="discover-details-content"></div>
+    </section>
+  
+</section>
+<section class="app-view" id="view-watchlist" aria-label="Watchlist" hidden>
+
+    <section class="watchlist-header">
+      <div class="marquee">
+        <div class="marquee-content">
+          <h1>MY WATCHLIST</h1>
+          <p>YOUR SAVED MOVIES</p>
+        </div>
+      </div>
+    </section>
+    <section class="watchlist-content"
+      aria-label="Saved movies">
+      <div id="watchlist-grid"
+        class="watchlist-grid">
+      </div>
+      <div id="watchlist-empty"
+        class="watchlist-empty"
+        hidden>
+        <div class="popcorn-icon" aria-hidden="true">
+          🍿
+        </div>
+        <h2>Your watchlist is empty!</h2>
+        <p>
+          Start exploring and save your favorite movies.
+        </p>
+        <a href="discover.html"
+          class="explore-movies-button">
+          Explore Movies
+        </a>
+      </div>
+    </section>
+  
+</section></main></body></html>
