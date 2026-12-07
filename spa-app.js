@@ -396,7 +396,7 @@ function createMovieCard(movie) {
     ? IMAGE_URL + movie.poster_path
     : "";
   poster.alt = movie.title || "Movie poster";
-  const title = document.createElement("h3");
+  const title = document.createElement("h2");
   title.textContent = movie.title || "Untitled Movie";
   const rating = document.createElement("div");
   rating.className = "rating";
