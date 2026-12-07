@@ -658,8 +658,13 @@ async function showDetails(id) {
       document.querySelector(".additional-info")?.remove();
       resultsSection.hidden = false;
       searchSection.hidden = false;
-      window.location.hash = "discover";
-      loadMovies(1);
+
+      if (window.location.hash.includes("?movies=")) {
+        window.location.hash = "matchmaker";
+      } else {
+        window.location.hash = "discover";
+        loadMovies(1);
+      }
     };
 
     buttons.append(watchButton, backButton);
