@@ -878,7 +878,6 @@ async function renderWatchlist() {
     watchlistGrid.appendChild(createMovieTicket(movie));
   }
 }
-renderWatchlist();
 
 return { refresh: renderWatchlist };
 })();
